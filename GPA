@@ -1,0 +1,76 @@
+import pandas as pd
+
+courses = []
+credits = []
+grades = []
+
+num_classes = int(input("How many classes do you have? "))
+
+for i in range(num_classes):
+    print(f"\nClass {i+1}")
+    
+    course = input("Enter course name: ")
+    credit = float(input("Enter credits: "))
+    grade = float(input("Enter grade (4.0 scale): "))
+    
+    courses.append(course)
+    credits.append(credit)
+    grades.append(grade)
+
+data = {
+    "Course": courses,
+    "Credits": credits,
+    "Grade": grades
+}
+
+df = pd.DataFrame(data)
+
+gpa = (df["Credits"] * df["Grade"]).sum() / df["Credits"].sum()
+
+print("\nYour GPA is:", round(gpa, 2))
+
+y = 3.5
+e = 3.8
+
+if ( gpa > e):
+  print("Your competivie to apply to Univiersity of Califoria schools and Cal State schools ")
+
+
+if ( y < gpa < e): 
+  print("Your only competive for Cal Sate schools")
+
+
+if ( y > gpa):
+  print("your not competive to apply to Univiersity of Califoria schools and Cal State schools")
+
+import matplotlib.pyplot as plt
+
+labels = ["CSU GPA Threshold", "UC GPA Threshold", "Your GPA"]
+x_values = [1, 2, 3]
+y_values = [y, e, gpa]
+
+plt.scatter(x_values, y_values)
+
+plt.xticks(x_values, labels)
+plt.ylim(0, 4.0)
+
+plt.title("GPA Comparison")
+plt.xlabel("Category")
+plt.ylabel("GPA")
+
+
+
+L = float(input("What is your total completed credits? "))
+H = float(input("How many credits will you take next semester? "))
+K = float(input("What is your target GPA 3.5(CSU) or 3.8(UC)? "))
+
+Target_GPA = (K * (L + H) - (L * gpa)) / H
+
+print("You need a GPA of", round(Target_GPA, 2), "next semester to reach your target.")
+
+if Target_GPA > 4.0:
+  print("GPA is not achivable")
+
+
+
+plt.show()
